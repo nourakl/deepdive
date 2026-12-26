@@ -1,0 +1,10 @@
+# dataset (downloaded by the notebook)
+RUOD/
+RUOD.tar*
+
+# trained models and test runs
+*.keras
+runs_quick/
+
+.ipynb_checkpoints/
+__pycache__/
