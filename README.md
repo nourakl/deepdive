@@ -2,7 +2,7 @@
 
 CC 511 Artificial Intelligence course project. Given a picture of one underwater object, the model says which of 10 classes it is: holothurian (sea cucumber), echinus (sea urchin), scallop, starfish, fish, corals, diver, cuttlefish, turtle or jellyfish.
 
-**Result: 95.1% test accuracy** with DenseNet121 and multi-scale input, on 3,000 pictures the model had never seen.
+**Final model: DenseNet121 + MobileNetV2 ensemble, 95.0% test accuracy** on 3,000 pictures the model had never seen. Our enhancement step, multi-scale input, scored 95.1% (one picture more), but needs 14.3 M parameters instead of 9.6 M.
 
 ![The ten classes](docs/classes.png)
 
@@ -14,8 +14,8 @@ CC 511 Artificial Intelligence course project. Given a picture of one underwater
 | MobileNetV2, 224 px | 0.915 | 0.917 | 0.915 | 0.914 | 2.4 M | 2.5 |
 | Model B: DenseNet121, 128 px | 0.935 | 0.936 | 0.935 | 0.935 | 7.2 M | 2.8 |
 | DenseNet121, 224 px | 0.943 | 0.943 | 0.943 | 0.943 | 7.2 M | 6.6 |
-| Ensemble: DenseNet121 + MobileNetV2, 224 px | 0.950 | 0.950 | 0.950 | 0.950 | 9.6 M | 9.1 |
-| **Model B + multi-scale (highest accuracy)** | **0.951** | **0.951** | **0.951** | **0.951** | 14.3 M | 9.5 |
+| **Final model: DenseNet121 + MobileNetV2, 224 px** | **0.950** | **0.950** | **0.950** | **0.950** | 9.6 M | 9.1 |
+| Model B + multi-scale (highest accuracy) | 0.951 | 0.951 | 0.951 | 0.951 | 14.3 M | 9.5 |
 | Ensemble of all three networks | 0.949 | 0.950 | 0.949 | 0.949 | 16.8 M | 12.0 |
 
 Precision, recall and F1 are averages over the 10 classes. Time was measured on a Kaggle GPU.
@@ -23,7 +23,7 @@ Precision, recall and F1 are averages over the 10 classes. Time was measured on 
 **Which is best overall?**
 
 * **Highest accuracy:** DenseNet121 with multi-scale input. This is also our enhancement step, because it answers a problem in our dataset (object size).
-* **Best balance, and our choice for real use:** DenseNet121 + MobileNetV2. It gets only one picture fewer right out of 3,000, which is no real difference, and it has a third fewer parameters. The speed is almost the same (9.1 ms against 9.5 ms), because DenseNet121 at 224 px takes most of the time in both.
+* **Best balance, and our final model:** DenseNet121 + MobileNetV2. It gets only one picture fewer right out of 3,000, which is no real difference, and it has a third fewer parameters. The speed is almost the same (9.1 ms against 9.5 ms), because DenseNet121 at 224 px takes most of the time in both.
 * **Best when speed matters:** DenseNet121 at 128 px. It is over three times faster than the multi-scale model and loses 1.6 points.
 * **Smallest pretrained option:** MobileNetV2 at 224 px, with 2.4 M parameters and 91.5%.
 * More networks are not always better: adding a third one did not help.
@@ -250,7 +250,7 @@ Yellow = real boxes, green = right, red = wrong, white dashed = missed.
 
 ![Wrong labels in RUOD](docs/yolo_labels.jpg)
 
-mAP should not be compared with our 95.1% accuracy, because finding every object in a photo is a different and harder task.
+mAP should not be compared with our 95.0% accuracy, because finding every object in a photo is a different and harder task.
 
 ## Files
 
